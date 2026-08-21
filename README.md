@@ -19,7 +19,25 @@ the design constraint the architecture is built around.
 
 - **Engine:** Godot 4.6 · **Language:** GDScript only · **Renderer:** GL Compatibility
 - **Primary target:** Web (browser). Desktop is a development convenience.
-- **Status:** foundation only. No gameplay, no rules, no multiplayer implemented.
+- **Status:** complete and playable. Nine rooms, four rules, twelve logs, a
+  five-phase final boss. Multiplayer is still unimplemented by design — the
+  architecture keeps the door open, nothing walks through it.
+- **Play it:** <https://axiom-eclipse-09.vercel.app>
+
+---
+
+## Screenshots
+
+|  |  |
+| --- | --- |
+| ![Main menu](screenshots/01-main-menu.png) | ![Crew Quarters](screenshots/02-crew-quarters.png) |
+| The title screen. | The first room: the rule slots along the bottom, the reticle on what is in reach. |
+| ![Thermal Laboratory](screenshots/03-thermal-laboratory.png) | ![Ship archive](screenshots/04-ship-archive.png) |
+| Where Fire is found. | The archive, indexed by deck rather than by log. |
+| ![Story log](screenshots/05-story-log.png) | ![The Custodian](screenshots/06-the-custodian.png) |
+| Logs are one to three sentences and hold until dismissed. | The boss names the only rule that will break its shield. |
+| ![Ending](screenshots/07-ending.png) | |
+| The last frame. | |
 
 ---
 
