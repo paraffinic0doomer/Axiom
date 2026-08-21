@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/static_block.gd" id="1_block"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/wall.png" id="2_texture"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+resource_local_to_scene = true
+size = Vector2(16, 16)
+
+[node name="Wall" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_block")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_texture")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_wall")

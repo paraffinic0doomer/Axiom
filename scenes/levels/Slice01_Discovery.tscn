@@ -1,0 +1,87 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="1_wall"]
+[ext_resource type="Script" path="res://scripts/environment/room_bounds.gd" id="2_bounds"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="3_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="4_terminal"]
+[ext_resource type="Resource" path="res://data/logs/crew_quarters.tres" id="5_log"]
+[ext_resource type="PackedScene" path="res://scenes/rules/RuleCore.tscn" id="6_core"]
+[ext_resource type="Resource" path="res://resources/rules/gravity_rule.tres" id="7_gravity"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Platform.tscn" id="8_platform"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Crate.tscn" id="9_crate"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Doorway.tscn" id="10_door"]
+[ext_resource type="Script" path="res://scripts/environment/rule_lock.gd" id="11_lock"]
+
+[sub_resource type="RectangleShape2D" id="1_room"]
+size = Vector2(560, 180)
+
+[node name="Slice01_Discovery" type="Node2D"]
+
+[node name="Ground" parent="." instance=ExtResource("1_wall")]
+position = Vector2(280, 166)
+size_in_tiles = Vector2i(35, 2)
+[node name="WallLeft" parent="." instance=ExtResource("1_wall")]
+position = Vector2(8, 90)
+size_in_tiles = Vector2i(1, 8)
+[node name="WallRight" parent="." instance=ExtResource("1_wall")]
+position = Vector2(552, 90)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 584.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 10
+text = "01 - DISCOVERY"
+
+[node name="RoomBounds" type="Area2D" parent="."]
+position = Vector2(280, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("2_bounds")
+camera_bounds = Rect2(0, 2, 560, 180)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+shape = SubResource("1_room")
+
+[node name="Spawn_start" type="Marker2D" parent="."]
+position = Vector2(72, 150)
+script = ExtResource("3_spawn")
+spawn_id = &"start"
+facing = 1
+[node name="Spawn_from_laboratory" type="Marker2D" parent="."]
+position = Vector2(456, 150)
+script = ExtResource("3_spawn")
+spawn_id = &"from_laboratory"
+facing = -1
+
+[node name="CrewLog" parent="." instance=ExtResource("4_terminal")]
+position = Vector2(56, 134)
+story_log = ExtResource("5_log")
+[node name="GravityCore" parent="." instance=ExtResource("6_core")]
+position = Vector2(176, 118)
+data = ExtResource("7_gravity")
+[node name="LowPlatform" parent="." instance=ExtResource("8_platform")]
+position = Vector2(248, 126)
+size_in_tiles = Vector2i(2, 1)
+[node name="HighPlatform" parent="." instance=ExtResource("8_platform")]
+position = Vector2(344, 86)
+size_in_tiles = Vector2i(2, 1)
+[node name="PushCrate" parent="." instance=ExtResource("9_crate")]
+position = Vector2(216, 140)
+[node name="PracticeCrate" parent="." instance=ExtResource("9_crate")]
+position = Vector2(400, 140)
+
+[node name="DoorwayRight" parent="." instance=ExtResource("10_door")]
+position = Vector2(528, 150)
+destination_scene = "res://scenes/levels/Slice02_RuleLaboratory.tscn"
+destination_spawn_id = &"from_discovery"
+locked = true
+
+[node name="RuleLock" type="Node" parent="DoorwayRight"]
+script = ExtResource("11_lock")
+rule = 0
+requires_rule = true
+locked_prompt = "SEALED - FIND GRAVITY"

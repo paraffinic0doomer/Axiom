@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RuleData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/rules/rule_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rules/fire_core.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+type = 2
+id = &"fire"
+display_name = "Fire"
+description = "Not a flame. The rule that lets matter release what it is holding, all at once."
+core_texture = ExtResource("2_texture")
+core_frames = 2
+core_frame_time = 0.35
+tint = Color(1, 0.51, 0.24, 1)
+radius = 44.0
+duration = 0.0
+cooldown = 0.0
+parameters = { &"ignite_delay": 0.35 }

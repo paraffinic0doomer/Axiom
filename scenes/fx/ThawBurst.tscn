@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/one_shot_effect.gd" id="1_effect"]
+
+[sub_resource type="Gradient" id="Gradient_ice"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.72, 0.93, 1, 1, 0.42, 0.72, 0.95, 0.8, 0.3, 0.55, 0.85, 0)
+
+[node name="ThawBurst" type="Node2D"]
+script = ExtResource("1_effect")
+linger = 0.1
+
+[node name="Shatter" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 10
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.9
+emission_shape = 3
+emission_rect_extents = Vector2(5, 6)
+spread = 180.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 10.0
+initial_velocity_max = 40.0
+angular_velocity_min = -240.0
+angular_velocity_max = 240.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_ice")

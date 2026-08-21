@@ -1,0 +1,106 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/final_cutscene.gd" id="1_final"]
+[ext_resource type="Theme" path="res://ui/AxiomTheme.tres" id="2_theme"]
+
+[node name="FinalCutscene" type="CanvasLayer"]
+layer = 96
+script = ExtResource("1_final")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Content" type="Control" parent="."]
+theme = ExtResource("2_theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Primary" type="Label" parent="Content"]
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 48.0
+offset_right = -12.0
+offset_bottom = 74.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.019608, 0.023529, 0.039216, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Secondary" type="Label" parent="Content"]
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 78.0
+offset_right = -12.0
+offset_bottom = 134.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Dialogue" type="Control" parent="."]
+theme = ExtResource("2_theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Speaker" type="Label" parent="Dialogue"]
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 56.0
+offset_right = -12.0
+offset_bottom = 74.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="Line" type="Label" parent="Dialogue"]
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 78.0
+offset_right = -12.0
+offset_bottom = 126.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Flash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="SkipHint" type="Label" parent="."]
+theme = ExtResource("2_theme")
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -20.0
+offset_right = -12.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42, 0.45, 0.52, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 2

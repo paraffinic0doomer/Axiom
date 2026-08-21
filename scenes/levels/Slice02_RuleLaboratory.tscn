@@ -1,0 +1,92 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="1_wall"]
+[ext_resource type="Script" path="res://scripts/environment/room_bounds.gd" id="2_bounds"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="3_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="4_terminal"]
+[ext_resource type="Resource" path="res://data/logs/temporal_research.tres" id="5_log"]
+[ext_resource type="PackedScene" path="res://scenes/rules/RuleCore.tscn" id="6_core"]
+[ext_resource type="Resource" path="res://resources/rules/time_rule.tres" id="7_time"]
+[ext_resource type="Resource" path="res://resources/rules/fire_rule.tres" id="8_fire"]
+[ext_resource type="Resource" path="res://resources/rules/freeze_rule.tres" id="9_freeze"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Platform.tscn" id="10_platform"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Crate.tscn" id="11_crate"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ExplosiveCanister.tscn" id="12_canister"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Doorway.tscn" id="13_door"]
+[ext_resource type="Script" path="res://scripts/environment/rule_lock.gd" id="14_lock"]
+
+[sub_resource type="RectangleShape2D" id="1_room"]
+size = Vector2(560, 180)
+
+[node name="Slice02_RuleLaboratory" type="Node2D"]
+[node name="Ground" parent="." instance=ExtResource("1_wall")]
+position = Vector2(280, 166)
+size_in_tiles = Vector2i(35, 2)
+[node name="WallLeft" parent="." instance=ExtResource("1_wall")]
+position = Vector2(8, 90)
+size_in_tiles = Vector2i(1, 8)
+[node name="WallRight" parent="." instance=ExtResource("1_wall")]
+position = Vector2(552, 90)
+size_in_tiles = Vector2i(1, 8)
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 584.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 10
+text = "02 - RULE LABORATORY"
+[node name="RoomBounds" type="Area2D" parent="."]
+position = Vector2(280, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("2_bounds")
+camera_bounds = Rect2(0, 2, 560, 180)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+shape = SubResource("1_room")
+[node name="Spawn_from_discovery" type="Marker2D" parent="."]
+position = Vector2(104, 150)
+script = ExtResource("3_spawn")
+spawn_id = &"from_discovery"
+facing = 1
+[node name="Spawn_from_arena" type="Marker2D" parent="."]
+position = Vector2(456, 150)
+script = ExtResource("3_spawn")
+spawn_id = &"from_arena"
+facing = -1
+
+[node name="ResearchLog" parent="." instance=ExtResource("4_terminal")]
+position = Vector2(56, 134)
+story_log = ExtResource("5_log")
+[node name="TimeCore" parent="." instance=ExtResource("6_core")]
+position = Vector2(176, 118)
+data = ExtResource("7_time")
+[node name="FireCore" parent="." instance=ExtResource("6_core")]
+position = Vector2(272, 118)
+data = ExtResource("8_fire")
+[node name="FreezeCore" parent="." instance=ExtResource("6_core")]
+position = Vector2(368, 118)
+data = ExtResource("9_freeze")
+[node name="TestPlatform" parent="." instance=ExtResource("10_platform")]
+position = Vector2(448, 104)
+size_in_tiles = Vector2i(2, 1)
+[node name="TestCrate" parent="." instance=ExtResource("11_crate")]
+position = Vector2(232, 140)
+[node name="TestCanister" parent="." instance=ExtResource("12_canister")]
+position = Vector2(320, 140)
+
+[node name="DoorwayLeft" parent="." instance=ExtResource("13_door")]
+position = Vector2(32, 150)
+destination_scene = "res://scenes/levels/Slice01_Discovery.tscn"
+destination_spawn_id = &"from_laboratory"
+[node name="DoorwayRight" parent="." instance=ExtResource("13_door")]
+position = Vector2(528, 150)
+destination_scene = "res://scenes/levels/Slice03_ExperimentArena.tscn"
+destination_spawn_id = &"from_laboratory"
+locked = true
+[node name="RuleLock" type="Node" parent="DoorwayRight"]
+script = ExtResource("14_lock")
+rule = 3
+requires_rule = true
+locked_prompt = "SEALED - COLLECT ALL RULES"

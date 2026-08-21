@@ -1,0 +1,154 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="1_wall"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Platform.tscn" id="2_platform"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Crate.tscn" id="3_crate"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ExplosiveCanister.tscn" id="4_canister"]
+[ext_resource type="PackedScene" path="res://scenes/rules/RuleCore.tscn" id="5_core"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="6_spawn"]
+[ext_resource type="Script" path="res://tests/test_room.gd" id="7_room"]
+[ext_resource type="PackedScene" path="res://scenes/environment/TemporalAnomalies.tscn" id="12_anomalies"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Chaser.tscn" id="13_chaser"]
+[ext_resource type="PackedScene" path="res://scenes/environment/MovingPlatform.tscn" id="15_platform"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="16_terminal"]
+[ext_resource type="Resource" path="res://data/logs/cryo_terminal.tres" id="17_cryolog"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostBurst.tscn" id="18_frost"]
+[ext_resource type="Resource" path="res://data/logs/thermal_lab_04.tres" id="14_log"]
+[ext_resource type="Resource" path="res://resources/rules/gravity_rule.tres" id="8_gravity"]
+[ext_resource type="Resource" path="res://resources/rules/time_rule.tres" id="9_time"]
+[ext_resource type="Resource" path="res://resources/rules/fire_rule.tres" id="10_fire"]
+[ext_resource type="Resource" path="res://resources/rules/freeze_rule.tres" id="11_freeze"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room"]
+size = Vector2(1060, 180)
+
+[node name="RuleTestLevel" type="Node2D"]
+
+[node name="Ground" parent="." instance=ExtResource("1_wall")]
+position = Vector2(530, 166)
+size_in_tiles = Vector2i(67, 2)
+
+[node name="WallLeft" parent="." instance=ExtResource("1_wall")]
+position = Vector2(8, 90)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="WallRight" parent="." instance=ExtResource("1_wall")]
+position = Vector2(1052, 90)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="Ledge" parent="." instance=ExtResource("2_platform")]
+position = Vector2(400, 112)
+size_in_tiles = Vector2i(3, 1)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.87843138, 0.84705883, 0.7529412, 1)
+theme_override_font_sizes/font_size = 8
+text = "RULE TEST — TAKE A CORE, WALK PAST THE PROPS"
+
+[node name="GravityCore" parent="." instance=ExtResource("5_core")]
+position = Vector2(80, 132)
+data = ExtResource("8_gravity")
+
+[node name="TimeCore" parent="." instance=ExtResource("5_core")]
+position = Vector2(160, 132)
+data = ExtResource("9_time")
+
+[node name="CrateA" parent="." instance=ExtResource("3_crate")]
+position = Vector2(240, 140)
+
+[node name="CrateB" parent="." instance=ExtResource("3_crate")]
+position = Vector2(264, 140)
+
+[node name="FireCore" parent="." instance=ExtResource("5_core")]
+position = Vector2(340, 132)
+data = ExtResource("10_fire")
+story_log = ExtResource("14_log")
+
+[node name="Canister" parent="." instance=ExtResource("4_canister")]
+position = Vector2(440, 140)
+
+[node name="FreezeCore" parent="." instance=ExtResource("5_core")]
+position = Vector2(880, 132)
+data = ExtResource("11_freeze")
+absorb_effect = ExtResource("18_frost")
+story_log = ExtResource("17_cryolog")
+
+[node name="CrateC" parent="." instance=ExtResource("3_crate")]
+position = Vector2(580, 100)
+
+[node name="SpawnStart" type="Marker2D" parent="."]
+position = Vector2(40, 150)
+script = ExtResource("6_spawn")
+spawn_id = &"start"
+facing = 1
+
+[node name="CameraRoom" type="Area2D" parent="." groups=["room"]]
+position = Vector2(530, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("7_room")
+camera_bounds = Rect2(0, 2, 1060, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraRoom"]
+shape = SubResource("RectangleShape2D_room")
+
+[node name="TemporalAnomalies" parent="." instance=ExtResource("12_anomalies")]
+
+[node name="ThermalLabel" type="Label" parent="."]
+offset_left = 300.0
+offset_top = 96.0
+offset_right = 460.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.72, 0.42, 0.2, 1)
+theme_override_font_sizes/font_size = 8
+text = "THERMAL LABORATORY"
+
+[node name="FireBayLabel" type="Label" parent="."]
+offset_left = 560.0
+offset_top = 96.0
+offset_right = 780.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.72, 0.42, 0.2, 1)
+theme_override_font_sizes/font_size = 8
+text = "BURN THE CRATES. MIND THE CANISTER."
+
+[node name="CrateD" parent="." instance=ExtResource("3_crate")]
+position = Vector2(612, 140)
+
+[node name="CrateE" parent="." instance=ExtResource("3_crate")]
+position = Vector2(640, 140)
+
+[node name="CanisterB" parent="." instance=ExtResource("4_canister")]
+position = Vector2(672, 140)
+
+[node name="Chaser" parent="." instance=ExtResource("13_chaser")]
+position = Vector2(752, 156)
+
+[node name="CryoLabel" type="Label" parent="."]
+offset_left = 840.0
+offset_top = 96.0
+offset_right = 1040.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.42, 0.66, 0.86, 1)
+theme_override_font_sizes/font_size = 8
+text = "CRYOGENIC CHAMBER"
+
+[node name="CryoTerminal" parent="." instance=ExtResource("16_terminal")]
+position = Vector2(824, 140)
+story_log = ExtResource("17_cryolog")
+
+[node name="CryoPlatform" parent="." instance=ExtResource("15_platform")]
+position = Vector2(944, 128)
+travel = Vector2(72, -32)
+speed = 26.0
+
+[node name="CryoCrate" parent="." instance=ExtResource("3_crate")]
+position = Vector2(908, 140)
+
+[node name="CryoChaser" parent="." instance=ExtResource("13_chaser")]
+position = Vector2(1020, 156)

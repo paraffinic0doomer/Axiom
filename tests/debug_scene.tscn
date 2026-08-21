@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://tests/debug_scene.gd" id="1_debug"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/player_idle.png" id="2_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rules/fire_core.png" id="3_fire"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/chaser.png" id="4_chaser"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/crate.png" id="5_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/wall.png" id="6_wall"]
+
+[node name="DebugScene" type="Node2D"]
+script = ExtResource("1_debug")
+
+[node name="Readout" type="Label" parent="."]
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 315.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(0.87843138, 0.84705883, 0.7529412, 1)
+theme_override_font_sizes/font_size = 8
+text = "AXIOM - DEBUG SCENE"
+
+[node name="Sprites" type="Node2D" parent="."]
+
+[node name="Player" type="Sprite2D" parent="Sprites"]
+position = Vector2(230, 104)
+texture = ExtResource("2_player")
+hframes = 4
+
+[node name="FireCore" type="Sprite2D" parent="Sprites"]
+position = Vector2(283, 88)
+texture = ExtResource("3_fire")
+hframes = 2
+
+[node name="Chaser" type="Sprite2D" parent="Sprites"]
+position = Vector2(283, 126)
+texture = ExtResource("4_chaser")
+
+[node name="Crate" type="Sprite2D" parent="Sprites"]
+position = Vector2(248, 154)
+texture = ExtResource("5_crate")
+
+[node name="Wall" type="Sprite2D" parent="Sprites"]
+position = Vector2(270, 154)
+texture = ExtResource("6_wall")

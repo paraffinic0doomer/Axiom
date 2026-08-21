@@ -1,0 +1,118 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="wall"]
+[ext_resource type="Script" path="res://scripts/environment/room_bounds.gd" id="bounds_script"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="spawn_script"]
+[ext_resource type="Resource" path="res://data/logs/reactor_status.tres" id="log_reactor_status"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="terminal"]
+[ext_resource type="PackedScene" path="res://scenes/environment/TemporalAnomalies.tscn" id="anomalies"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Platform.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ExplosiveCanister.tscn" id="canister"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Chaser.tscn" id="chaser"]
+[ext_resource type="Resource" path="res://data/logs/security_directive.tres" id="log_security_directive"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Doorway.tscn" id="doorway"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room"]
+size = Vector2(608.0, 180.0)
+
+[node name="CoreReactor" type="Node2D"]
+
+[node name="Ground" parent="." instance=ExtResource("wall")]
+position = Vector2(304.0, 166.0)
+size_in_tiles = Vector2i(38, 2)
+
+[node name="WallLeft" parent="." instance=ExtResource("wall")]
+position = Vector2(8.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="WallRight" parent="." instance=ExtResource("wall")]
+position = Vector2(600.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 632.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 8
+text = "07 - CORE REACTOR"
+
+[node name="RoomBounds" type="Area2D" parent="."]
+position = Vector2(304.0, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("bounds_script")
+camera_bounds = Rect2(0, 2, 608.0, 180.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+shape = SubResource("RectangleShape2D_room")
+
+[node name="Spawn_from_containment" type="Marker2D" parent="."]
+position = Vector2(104.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_containment"
+facing = 1
+
+[node name="Spawn_from_command" type="Marker2D" parent="."]
+position = Vector2(500.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_command"
+facing = -1
+
+[node name="StatusTerminal" parent="." instance=ExtResource("terminal")]
+position = Vector2(200.0, 132.0)
+story_log = ExtResource("log_reactor_status")
+
+[node name="TemporalAnomalies" parent="." instance=ExtResource("anomalies")]
+position = Vector2(0.0, 0.0)
+interval = Vector2(5, 11)
+
+[node name="Catwalk" parent="." instance=ExtResource("platform")]
+position = Vector2(300.0, 118.0)
+size_in_tiles = Vector2i(2, 1)
+
+[node name="CrateA" parent="." instance=ExtResource("crate")]
+position = Vector2(200.0, 140.0)
+
+[node name="CrateB" parent="." instance=ExtResource("crate")]
+position = Vector2(300.0, 102.0)
+
+[node name="CanisterA" parent="." instance=ExtResource("canister")]
+position = Vector2(352.0, 139.0)
+
+[node name="CanisterB" parent="." instance=ExtResource("canister")]
+position = Vector2(424.0, 139.0)
+
+[node name="Chaser" parent="." instance=ExtResource("chaser")]
+position = Vector2(470.0, 148.0)
+patrol_range = 64.0
+
+[node name="ChaserB" parent="." instance=ExtResource("chaser")]
+position = Vector2(330.0, 148.0)
+patrol_range = 44.0
+
+[node name="DirectiveTerminal" parent="." instance=ExtResource("terminal")]
+position = Vector2(296.0, 132.0)
+story_log = ExtResource("log_security_directive")
+
+[node name="Note" type="Label" parent="."]
+offset_left = 300.0
+offset_top = 44.0
+offset_right = 520.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.72, 0.42, 0.2, 1)
+theme_override_font_sizes/font_size = 8
+text = "DECK GEOMETRY NOMINAL"
+
+[node name="DoorwayLeft" parent="." instance=ExtResource("doorway")]
+position = Vector2(32.0, 150.0)
+destination_scene = "res://scenes/levels/AxiomContainment.tscn"
+destination_spawn_id = &"from_reactor"
+
+[node name="DoorwayRight" parent="." instance=ExtResource("doorway")]
+position = Vector2(576.0, 150.0)
+destination_scene = "res://scenes/levels/CommandDeck.tscn"
+destination_spawn_id = &"from_reactor"

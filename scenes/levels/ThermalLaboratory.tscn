@@ -1,0 +1,128 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="wall"]
+[ext_resource type="Script" path="res://scripts/environment/room_bounds.gd" id="bounds_script"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="spawn_script"]
+[ext_resource type="Resource" path="res://resources/rules/fire_rule.tres" id="fire_data"]
+[ext_resource type="PackedScene" path="res://scenes/rules/RuleCore.tscn" id="core"]
+[ext_resource type="Resource" path="res://data/logs/thermal_lab_04.tres" id="log_thermal_lab_04"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="terminal"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Platform.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ExplosiveCanister.tscn" id="canister"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Doorway.tscn" id="doorway"]
+[ext_resource type="Script" path="res://scripts/environment/rule_lock.gd" id="lock_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room"]
+size = Vector2(608.0, 180.0)
+
+[node name="ThermalLaboratory" type="Node2D"]
+
+[node name="Ground" parent="." instance=ExtResource("wall")]
+position = Vector2(304.0, 166.0)
+size_in_tiles = Vector2i(38, 2)
+
+[node name="WallLeft" parent="." instance=ExtResource("wall")]
+position = Vector2(8.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="WallRight" parent="." instance=ExtResource("wall")]
+position = Vector2(600.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 632.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 8
+text = "04 - THERMAL LABORATORY"
+
+[node name="RoomBounds" type="Area2D" parent="."]
+position = Vector2(304.0, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("bounds_script")
+camera_bounds = Rect2(0, 2, 608.0, 180.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+shape = SubResource("RectangleShape2D_room")
+
+[node name="Spawn_from_temporal" type="Marker2D" parent="."]
+position = Vector2(104.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_temporal"
+facing = 1
+
+[node name="Spawn_from_cryo" type="Marker2D" parent="."]
+position = Vector2(500.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_cryo"
+facing = -1
+
+[node name="FireCore" parent="." instance=ExtResource("core")]
+position = Vector2(168.0, 118.0)
+data = ExtResource("fire_data")
+
+[node name="ExperimentTerminal" parent="." instance=ExtResource("terminal")]
+position = Vector2(272.0, 132.0)
+story_log = ExtResource("log_thermal_lab_04")
+
+[node name="CrateA" parent="." instance=ExtResource("crate")]
+position = Vector2(248.0, 140.0)
+
+[node name="BulkheadAbove" parent="." instance=ExtResource("wall")]
+position = Vector2(380.0, 68.0)
+size_in_tiles = Vector2i(1, 4)
+
+[node name="BulkheadSide" parent="." instance=ExtResource("wall")]
+position = Vector2(380.0, 20.0)
+size_in_tiles = Vector2i(3, 1)
+solid = false
+
+[node name="Barricade" parent="." instance=ExtResource("crate")]
+position = Vector2(380.0, 142.0)
+
+[node name="TestBench" parent="." instance=ExtResource("platform")]
+position = Vector2(460.0, 118.0)
+size_in_tiles = Vector2i(2, 1)
+
+[node name="CanisterOnBench" parent="." instance=ExtResource("canister")]
+position = Vector2(460.0, 99.0)
+
+[node name="Note" type="Label" parent="."]
+offset_left = 140.0
+offset_top = 44.0
+offset_right = 420.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.72, 0.42, 0.2, 1)
+theme_override_font_sizes/font_size = 8
+text = "EXPERIMENT 04 - MATTER DESTABILIZATION"
+
+[node name="Barricade" type="Label" parent="."]
+offset_left = 352.0
+offset_top = 108.0
+offset_right = 442.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.72, 0.42, 0.2, 1)
+theme_override_font_sizes/font_size = 8
+text = "BURN IT"
+
+[node name="DoorwayLeft" parent="." instance=ExtResource("doorway")]
+position = Vector2(32.0, 150.0)
+destination_scene = "res://scenes/levels/TemporalResearch.tscn"
+destination_spawn_id = &"from_thermal"
+
+[node name="DoorwayRight" parent="." instance=ExtResource("doorway")]
+position = Vector2(576.0, 150.0)
+destination_scene = "res://scenes/levels/CryogenicChamber.tscn"
+destination_spawn_id = &"from_thermal"
+locked = true
+
+[node name="RuleLock" type="Node" parent="DoorwayRight"]
+script = ExtResource("lock_script")
+rule = 2
+requires_rule = true
+locked_prompt = "SEALED - NO AXIOM SIGNATURE"

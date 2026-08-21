@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryLog" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_log.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"reactor_status"
+title = "CORE STATUS"
+has_author = false
+author = 0
+chapter = 2
+body = "Output nominal. Deck geometry nominal. That line has printed 2,140 times since the event, twice while this page was being read."

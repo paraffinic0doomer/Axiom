@@ -1,0 +1,50 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/Door.gd" id="1_door"]
+[ext_resource type="Script" path="res://scripts/rules/rule_receiver.gd" id="40_receiver"]
+[ext_resource type="Script" path="res://scripts/freeze/freezeable.gd" id="41_freezeable"]
+[ext_resource type="Script" path="res://scripts/freeze/frost_visual.gd" id="42_frost"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostBurst.tscn" id="43_burst"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostAura.tscn" id="44_aura"]
+[ext_resource type="PackedScene" path="res://scenes/fx/ThawBurst.tscn" id="45_thaw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+resource_local_to_scene = true
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+resource_local_to_scene = true
+size = Vector2(32, 64)
+
+[node name="Door" type="Area2D" groups=["interactable"]]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_door")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_blocker")
+
+[node name="RuleReceiver" type="Node" parent="."]
+script = ExtResource("40_receiver")
+
+[node name="Freezeable" type="Node" parent="."]
+script = ExtResource("41_freezeable")
+freeze_duration = 4.0
+preserve_velocity = false
+
+[node name="FrostVisual" type="Node2D" parent="."]
+position = Vector2(0, -32)
+script = ExtResource("42_frost")
+freeze_effect = ExtResource("43_burst")
+frost_effect = ExtResource("44_aura")
+thaw_effect = ExtResource("45_thaw")

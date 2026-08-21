@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryLog" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_log.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"engineering_gravity"
+title = "NAV FAULT"
+has_author = false
+author = 0
+chapter = 1
+body = "Navigation has put us four hours ahead of our own course twice this week. The instruments agree with each other and disagree with the sky."

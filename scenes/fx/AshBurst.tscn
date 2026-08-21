@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/one_shot_effect.gd" id="1_effect"]
+
+[sub_resource type="Gradient" id="Gradient_ash"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(0.85, 0.45, 0.16, 1, 0.35, 0.33, 0.33, 0.9, 0.15, 0.15, 0.17, 0)
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.36, 0.33, 0.34, 0.55, 0.28, 0.27, 0.3, 0.35, 0.18, 0.18, 0.22, 0)
+
+[node name="AshBurst" type="Node2D"]
+script = ExtResource("1_effect")
+linger = 0.2
+
+[node name="Ash" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 16
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.7
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(6, 5)
+spread = 180.0
+gravity = Vector2(0, 42)
+initial_velocity_min = 12.0
+initial_velocity_max = 46.0
+damping_min = 20.0
+damping_max = 40.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_ash")
+
+[node name="Smoke" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 8
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.5
+emission_shape = 1
+emission_sphere_radius = 4.0
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(4, -22)
+initial_velocity_min = 8.0
+initial_velocity_max = 20.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_smoke")

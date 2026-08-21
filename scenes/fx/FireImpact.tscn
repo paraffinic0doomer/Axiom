@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/one_shot_effect.gd" id="1_effect"]
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+offsets = PackedFloat32Array(0, 0.35, 0.75, 1)
+colors = PackedColorArray(1, 0.96, 0.72, 1, 1, 0.66, 0.18, 1, 0.86, 0.24, 0.08, 0.85, 0.35, 0.06, 0.04, 0)
+
+[node name="FireImpact" type="Node2D"]
+script = ExtResource("1_effect")
+linger = 0.08
+
+[node name="Puff" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 8
+lifetime = 0.34
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 3.0
+spread = 180.0
+gravity = Vector2(0, -18)
+initial_velocity_min = 18.0
+initial_velocity_max = 44.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_fire")

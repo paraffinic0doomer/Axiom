@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RuleData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/rules/rule_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rules/gravity_core.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+type = 0
+id = &"gravity"
+display_name = "Gravity"
+description = "A fragment of the law that gives matter weight. Inside its field, down is a suggestion."
+core_texture = ExtResource("2_texture")
+core_frames = 2
+core_frame_time = 0.35
+tint = Color(0.44, 0.62, 1, 1)
+radius = 56.0
+duration = 0.0
+cooldown = 0.0
+discovery_headline = "AXIOM RULE DETECTED"
+discovery_kicker = "DISCOVERY"
+parameters = { &"scale": 0.0, &"direction": Vector2(0, 1) }

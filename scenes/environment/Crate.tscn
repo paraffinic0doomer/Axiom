@@ -1,0 +1,70 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/physics_prop.gd" id="1_prop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/crate.png" id="2_texture"]
+[ext_resource type="Script" path="res://scripts/fire/burnable.gd" id="3_burnable"]
+[ext_resource type="Script" path="res://scripts/fire/burn_visual.gd" id="4_visual"]
+[ext_resource type="PackedScene" path="res://scenes/fx/IgnitionBurst.tscn" id="5_ignite"]
+[ext_resource type="PackedScene" path="res://scenes/fx/BurningFlame.tscn" id="6_flame"]
+[ext_resource type="PackedScene" path="res://scenes/fx/AshBurst.tscn" id="7_ash"]
+[ext_resource type="Script" path="res://scripts/freeze/freezeable.gd" id="20_freezeable"]
+[ext_resource type="Script" path="res://scripts/freeze/frost_visual.gd" id="21_frost"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostBurst.tscn" id="22_burst"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostAura.tscn" id="23_aura"]
+[ext_resource type="PackedScene" path="res://scenes/fx/ThawBurst.tscn" id="24_thaw"]
+[ext_resource type="Script" path="res://scripts/rules/rule_visual.gd" id="30_rulevisual"]
+[ext_resource type="PackedScene" path="res://scenes/fx/GravityAura.tscn" id="31_gravaura"]
+[ext_resource type="PackedScene" path="res://scenes/fx/TimeAura.tscn" id="32_timeaura"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_crate"]
+friction = 0.2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(16, 16)
+
+[node name="Crate" type="RigidBody2D" groups=["prop"]]
+collision_layer = 24
+collision_mask = 55
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_crate")
+lock_rotation = true
+linear_damp_mode = 1
+linear_damp = 4.0
+script = ExtResource("1_prop")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Burnable" type="Node" parent="."]
+script = ExtResource("3_burnable")
+ignition_time = 0.55
+burn_duration = 3.5
+fire_spread = true
+spread_range = 40.0
+spread_delay = 0.9
+destroy_after_burning = true
+
+[node name="BurnVisual" type="Node2D" parent="."]
+script = ExtResource("4_visual")
+ignition_effect = ExtResource("5_ignite")
+flame_effect = ExtResource("6_flame")
+ash_effect = ExtResource("7_ash")
+flame_offset = Vector2(0, -4)
+
+[node name="Freezeable" type="Node" parent="."]
+script = ExtResource("20_freezeable")
+freeze_duration = 3.0
+
+[node name="FrostVisual" type="Node2D" parent="."]
+script = ExtResource("21_frost")
+freeze_effect = ExtResource("22_burst")
+frost_effect = ExtResource("23_aura")
+thaw_effect = ExtResource("24_thaw")
+
+[node name="RuleVisual" type="Node2D" parent="."]
+script = ExtResource("30_rulevisual")
+gravity_effect = ExtResource("31_gravaura")
+time_effect = ExtResource("32_timeaura")

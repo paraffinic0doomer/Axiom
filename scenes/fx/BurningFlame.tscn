@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/continuous_effect.gd" id="1_flame"]
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+offsets = PackedFloat32Array(0, 0.35, 0.75, 1)
+colors = PackedColorArray(1, 0.96, 0.72, 1, 1, 0.66, 0.18, 1, 0.86, 0.24, 0.08, 0.85, 0.35, 0.06, 0.04, 0)
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.36, 0.33, 0.34, 0.55, 0.28, 0.27, 0.3, 0.35, 0.18, 0.18, 0.22, 0)
+
+[node name="BurningFlame" type="Node2D"]
+script = ExtResource("1_flame")
+
+[node name="Flame" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.55
+lifetime_randomness = 0.35
+emission_shape = 3
+emission_rect_extents = Vector2(5, 2)
+direction = Vector2(0, -1)
+spread = 16.0
+gravity = Vector2(0, -52)
+initial_velocity_min = 14.0
+initial_velocity_max = 32.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_fire")
+
+[node name="Smoke" type="CPUParticles2D" parent="."]
+position = Vector2(0, -6)
+emitting = false
+amount = 6
+lifetime = 1.1
+lifetime_randomness = 0.4
+emission_shape = 1
+emission_sphere_radius = 3.0
+direction = Vector2(0, -1)
+spread = 24.0
+gravity = Vector2(6, -18)
+initial_velocity_min = 6.0
+initial_velocity_max = 16.0
+scale_amount_min = 1.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_smoke")

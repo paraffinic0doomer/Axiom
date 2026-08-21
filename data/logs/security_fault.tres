@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryLog" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_log.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"security_fault"
+title = "SECURITY FAULT"
+has_author = false
+author = 0
+chapter = 1
+body = "Security units are engaging crew. Every diagnostic returns clean, which is the part I would like someone to explain."

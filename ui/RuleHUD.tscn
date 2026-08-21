@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/RuleHUD.gd" id="1_hud"]
+
+[node name="RuleHUD" type="CanvasLayer"]
+layer = 78
+script = ExtResource("1_hud")

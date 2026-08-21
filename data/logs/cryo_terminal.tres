@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryLog" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_log.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"cryo_terminal"
+title = "CRYO LOG"
+has_author = false
+author = 0
+chapter = 1
+body = "Sample held at four Kelvin. The sample is not cold; it is later, and nothing aboard can tell us by how much."

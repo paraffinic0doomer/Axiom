@@ -1,0 +1,89 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/chaser.gd" id="1_chaser"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/chaser.png" id="2_texture"]
+[ext_resource type="Script" path="res://scripts/combat/damageable.gd" id="3_damageable"]
+[ext_resource type="Script" path="res://scripts/fire/burnable.gd" id="4_burnable"]
+[ext_resource type="Script" path="res://scripts/fire/burn_visual.gd" id="5_visual"]
+[ext_resource type="PackedScene" path="res://scenes/fx/BurningFlame.tscn" id="6_flame"]
+[ext_resource type="PackedScene" path="res://scenes/fx/AshBurst.tscn" id="7_ash"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FireImpact.tscn" id="8_impact"]
+[ext_resource type="Script" path="res://scripts/freeze/freezeable.gd" id="20_freezeable"]
+[ext_resource type="Script" path="res://scripts/freeze/frost_visual.gd" id="21_frost"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostBurst.tscn" id="22_burst"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostAura.tscn" id="23_aura"]
+[ext_resource type="PackedScene" path="res://scenes/fx/ThawBurst.tscn" id="24_thaw"]
+[ext_resource type="Script" path="res://scripts/rules/rule_visual.gd" id="30_rulevisual"]
+[ext_resource type="PackedScene" path="res://scenes/fx/GravityAura.tscn" id="31_gravaura"]
+[ext_resource type="PackedScene" path="res://scenes/fx/TimeAura.tscn" id="32_timeaura"]
+[ext_resource type="Script" path="res://scripts/ui/EnemyHealthBar.gd" id="33_healthbar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chaser"]
+size = Vector2(22, 44)
+
+[node name="Chaser" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 4
+collision_mask = 17
+script = ExtResource("1_chaser")
+chase_speed = 56.0
+sight_range = 104.0
+attack_range = 32.0
+attack_damage = 24.0
+attack_knockback = 240.0
+attack_cooldown = 1.3
+death_effect = ExtResource("7_ash")
+attack_effect = ExtResource("8_impact")
+rule_hit_damage = 8.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("2_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_chaser")
+
+[node name="Damageable" type="Node" parent="."]
+script = ExtResource("3_damageable")
+max_health = 45.0
+
+[node name="Burnable" type="Node" parent="."]
+script = ExtResource("4_burnable")
+ignition_time = 0.45
+burn_duration = 5.0
+fire_damage = 14.0
+fire_spread = true
+spread_range = 28.0
+spread_delay = 1.2
+destroy_after_burning = false
+
+[node name="BurnVisual" type="Node2D" parent="."]
+position = Vector2(0, -22)
+script = ExtResource("5_visual")
+sprite_path = NodePath("../Sprite")
+flame_effect = ExtResource("6_flame")
+flame_offset = Vector2(0, 0)
+
+[node name="Freezeable" type="Node" parent="."]
+script = ExtResource("20_freezeable")
+freeze_duration = 3.0
+freeze_resistance = 0.15
+
+[node name="FrostVisual" type="Node2D" parent="."]
+script = ExtResource("21_frost")
+sprite_path = NodePath("../Sprite")
+freeze_effect = ExtResource("22_burst")
+frost_effect = ExtResource("23_aura")
+thaw_effect = ExtResource("24_thaw")
+
+[node name="RuleVisual" type="Node2D" parent="."]
+position = Vector2(0, -22)
+script = ExtResource("30_rulevisual")
+sprite_path = NodePath("../Sprite")
+gravity_effect = ExtResource("31_gravaura")
+time_effect = ExtResource("32_timeaura")
+
+[node name="HealthBar" type="Node2D" parent="."]
+z_index = 30
+script = ExtResource("33_healthbar")

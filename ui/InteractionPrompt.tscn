@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/InteractionPrompt.gd" id="1_prompt"]
+
+[node name="InteractionPrompt" type="Node2D"]
+z_index = 50
+script = ExtResource("1_prompt")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -40.0
+offset_top = -6.0
+offset_right = 40.0
+offset_bottom = 6.0
+theme_override_colors/font_color = Color(0.94117647, 0.90196079, 0.78431374, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.070588239, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 8
+text = "INTERACT"
+horizontal_alignment = 1
+vertical_alignment = 1

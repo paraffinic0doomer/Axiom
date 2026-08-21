@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LogDatabase" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/log_database.gd" id="0_script"]
+[ext_resource type="Resource" path="res://data/logs/crew_quarters.tres" id="1_crew_quarters"]
+[ext_resource type="Resource" path="res://data/logs/engineering_gravity.tres" id="2_engineering_gravity"]
+[ext_resource type="Resource" path="res://data/logs/temporal_research.tres" id="3_temporal_research"]
+[ext_resource type="Resource" path="res://data/logs/thermal_lab_04.tres" id="4_thermal_lab_04"]
+[ext_resource type="Resource" path="res://data/logs/cryo_terminal.tres" id="5_cryo_terminal"]
+[ext_resource type="Resource" path="res://data/logs/containment_notice.tres" id="6_containment_notice"]
+[ext_resource type="Resource" path="res://data/logs/security_fault.tres" id="7_security_fault"]
+[ext_resource type="Resource" path="res://data/logs/reactor_status.tres" id="8_reactor_status"]
+[ext_resource type="Resource" path="res://data/logs/security_directive.tres" id="9_security_directive"]
+[ext_resource type="Resource" path="res://data/logs/mission_order.tres" id="10_mission_order"]
+[ext_resource type="Resource" path="res://data/logs/custodian_notice.tres" id="11_custodian_notice"]
+[ext_resource type="Resource" path="res://data/logs/final_warning.tres" id="12_final_warning"]
+
+[resource]
+script = ExtResource("0_script")
+logs = Array[Resource]([ExtResource("1_crew_quarters"), ExtResource("2_engineering_gravity"), ExtResource("3_temporal_research"), ExtResource("4_thermal_lab_04"), ExtResource("5_cryo_terminal"), ExtResource("6_containment_notice"), ExtResource("7_security_fault"), ExtResource("8_reactor_status"), ExtResource("9_security_directive"), ExtResource("10_mission_order"), ExtResource("11_custodian_notice"), ExtResource("12_final_warning")])

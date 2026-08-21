@@ -1,0 +1,130 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="wall"]
+[ext_resource type="Script" path="res://scripts/environment/room_bounds.gd" id="bounds_script"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="spawn_script"]
+[ext_resource type="Script" path="res://scripts/story/story_trigger.gd" id="trigger_script"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ExplosiveCanister.tscn" id="canister"]
+[ext_resource type="PackedScene" path="res://scenes/boss/Custodian.tscn" id="custodian"]
+[ext_resource type="Script" path="res://scripts/boss/custodian_arena.gd" id="arena_script"]
+[ext_resource type="PackedScene" path="res://ui/CustodianHUD.tscn" id="boss_hud"]
+[ext_resource type="PackedScene" path="res://ui/CustodianDefeat.tscn" id="boss_defeat"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Crate.tscn" id="crate"]
+[ext_resource type="Resource" path="res://data/logs/custodian_notice.tres" id="log_custodian_notice"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="terminal"]
+[ext_resource type="Resource" path="res://data/logs/final_warning.tres" id="log_final_warning"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Doorway.tscn" id="doorway"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room"]
+size = Vector2(608.0, 180.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arrivaltrigger"]
+size = Vector2(128.0, 112.0)
+
+[node name="CustodianChamber" type="Node2D"]
+
+[node name="Ground" parent="." instance=ExtResource("wall")]
+position = Vector2(304.0, 166.0)
+size_in_tiles = Vector2i(38, 2)
+
+[node name="WallLeft" parent="." instance=ExtResource("wall")]
+position = Vector2(8.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="WallRight" parent="." instance=ExtResource("wall")]
+position = Vector2(600.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 632.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 8
+text = "09 - CUSTODIAN CHAMBER"
+
+[node name="RoomBounds" type="Area2D" parent="."]
+position = Vector2(304.0, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("bounds_script")
+camera_bounds = Rect2(0, 2, 608.0, 180.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+shape = SubResource("RectangleShape2D_room")
+
+[node name="Spawn_from_command" type="Marker2D" parent="."]
+position = Vector2(104.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_command"
+facing = 1
+
+[node name="ArrivalTrigger" type="Area2D" parent="."]
+position = Vector2(240.0, 118.0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("trigger_script")
+chapter = 3
+advances_chapter = true
+shake = 0.60
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArrivalTrigger"]
+shape = SubResource("RectangleShape2D_arrivaltrigger")
+
+[node name="PillarLeft" parent="." instance=ExtResource("wall")]
+modulate = Color(0.34, 0.36, 0.44, 1)
+position = Vector2(200.0, 118.0)
+size_in_tiles = Vector2i(1, 4)
+solid = false
+
+[node name="PillarRight" parent="." instance=ExtResource("wall")]
+modulate = Color(0.34, 0.36, 0.44, 1)
+position = Vector2(440.0, 118.0)
+size_in_tiles = Vector2i(1, 4)
+solid = false
+
+[node name="Plinth" parent="." instance=ExtResource("wall")]
+modulate = Color(0.62, 0.66, 0.78, 1)
+position = Vector2(320.0, 142.0)
+size_in_tiles = Vector2i(2, 1)
+
+[node name="Canister" parent="." instance=ExtResource("canister")]
+position = Vector2(392.0, 139.0)
+
+[node name="Custodian" parent="." instance=ExtResource("custodian")]
+position = Vector2(320.0, 96.0)
+
+[node name="Arena" type="Node" parent="."]
+script = ExtResource("arena_script")
+trigger_path = NodePath("../ArrivalTrigger")
+custodian_path = NodePath("../Custodian")
+hud_scene = ExtResource("boss_hud")
+defeat_scene = ExtResource("boss_defeat")
+
+[node name="Crate" parent="." instance=ExtResource("crate")]
+position = Vector2(256.0, 140.0)
+
+[node name="CustodianTerminal" parent="." instance=ExtResource("terminal")]
+position = Vector2(296.0, 132.0)
+story_log = ExtResource("log_custodian_notice")
+
+[node name="WarningTerminal" parent="." instance=ExtResource("terminal")]
+position = Vector2(496.0, 132.0)
+story_log = ExtResource("log_final_warning")
+
+[node name="Note" type="Label" parent="."]
+offset_left = 256.0
+offset_top = 44.0
+offset_right = 456.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.62, 0.66, 0.78, 1)
+theme_override_font_sizes/font_size = 8
+text = "IT HAS NEVER LEFT"
+
+[node name="DoorwayLeft" parent="." instance=ExtResource("doorway")]
+position = Vector2(32.0, 150.0)
+destination_scene = "res://scenes/levels/CommandDeck.tscn"
+destination_spawn_id = &"from_custodian"

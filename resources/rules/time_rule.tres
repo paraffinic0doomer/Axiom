@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RuleData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/rules/rule_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rules/time_core.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+type = 1
+id = &"time"
+display_name = "Time"
+description = "The rate at which one moment becomes the next, held in the hand and slowed."
+core_texture = ExtResource("2_texture")
+core_frames = 2
+core_frame_time = 0.35
+tint = Color(0.65, 0.45, 1, 1)
+radius = 52.0
+duration = 0.0
+cooldown = 0.0
+parameters = { &"scale": 0.3 }

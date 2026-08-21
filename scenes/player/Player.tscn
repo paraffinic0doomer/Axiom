@@ -1,0 +1,96 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" path="res://resources/player_frames.tres" id="2_frames"]
+[ext_resource type="Resource" path="res://resources/player_movement.tres" id="3_movement"]
+[ext_resource type="Script" path="res://scripts/core/CameraController.gd" id="4_camera"]
+[ext_resource type="Script" path="res://scripts/core/CameraEffects.gd" id="5_effects"]
+[ext_resource type="Script" path="res://scripts/rules/rule_receiver.gd" id="6_receiver"]
+[ext_resource type="Script" path="res://scripts/player/rule_targeting.gd" id="11_targeting"]
+[ext_resource type="PackedScene" path="res://ui/TargetReticle.tscn" id="12_reticle"]
+[ext_resource type="Script" path="res://scripts/combat/damageable.gd" id="13_damageable"]
+[ext_resource type="Script" path="res://scripts/player/player_vitals.gd" id="14_vitals"]
+[ext_resource type="Script" path="res://scripts/player/rule_selector.gd" id="15_selector"]
+[ext_resource type="Script" path="res://scripts/freeze/freezeable.gd" id="16_freezeable"]
+[ext_resource type="Script" path="res://scripts/freeze/frost_visual.gd" id="17_frost"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostBurst.tscn" id="18_burst"]
+[ext_resource type="PackedScene" path="res://scenes/fx/ThawBurst.tscn" id="19_thaw"]
+[ext_resource type="Script" path="res://scripts/ui/PlayerHealthBar.gd" id="20_healthbar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 46)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
+radius = 24.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 17
+script = ExtResource("1_player")
+movement = ExtResource("3_movement")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(-31, -54)
+centered = false
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -23)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+position = Vector2(0, -24)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_reach")
+
+[node name="RuleReceiver" type="Node" parent="."]
+script = ExtResource("6_receiver")
+
+[node name="AxiomCore" type="Node2D" parent="."]
+position = Vector2(0, -26)
+
+[node name="RuleTargeting" type="Node2D" parent="."]
+script = ExtResource("11_targeting")
+reticle_scene = ExtResource("12_reticle")
+use_effect = ExtResource("18_burst")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+top_level = true
+script = ExtResource("4_camera")
+
+[node name="CameraEffects" type="Node" parent="Camera2D"]
+script = ExtResource("5_effects")
+
+[node name="Damageable" type="Node" parent="."]
+script = ExtResource("13_damageable")
+max_health = 60.0
+
+[node name="PlayerVitals" type="Node" parent="."]
+script = ExtResource("14_vitals")
+
+[node name="RuleSelector" type="Node" parent="."]
+script = ExtResource("15_selector")
+
+[node name="Freezeable" type="Node" parent="."]
+script = ExtResource("16_freezeable")
+freeze_duration = 0.7
+
+[node name="FrostVisual" type="Node2D" parent="."]
+position = Vector2(0, -24)
+script = ExtResource("17_frost")
+sprite_path = NodePath("../Visual/Sprite")
+freeze_effect = ExtResource("18_burst")
+thaw_effect = ExtResource("19_thaw")
+
+[node name="HealthBar" type="Node2D" parent="."]
+z_index = 30
+script = ExtResource("20_healthbar")
+always_show_below = 1.0

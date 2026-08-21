@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/log_terminal.gd" id="1_terminal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/wall.png" id="2_texture"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostBurst.tscn" id="3_effect"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_terminal"]
+resource_local_to_scene = true
+size = Vector2(16, 32)
+
+[node name="LogTerminal" type="Area2D" groups=["interactable"]]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_terminal")
+read_effect = ExtResource("3_effect")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_terminal")

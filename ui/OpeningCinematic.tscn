@@ -1,0 +1,175 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/OpeningCinematic.gd" id="1_cine"]
+
+[sub_resource type="Animation" id="Animation_impact"]
+resource_name = "impact"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Content:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.12, 0.2, 0.29, 0.38, 0.46, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(5, -3), Vector2(-4, 2), Vector2(3, 3), Vector2(-3, -2), Vector2(2, 1), Vector2(-1, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cine"]
+_data = {
+"impact": SubResource("Animation_impact")
+}
+
+[node name="OpeningCinematic" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_cine")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Pulse" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.55, 0.08, 0.08, 0)
+
+[node name="Content" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Primary" type="Label" parent="Content"]
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.87843138, 0.84705883, 0.7529412, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Secondary" type="Label" parent="Content"]
+anchor_right = 1.0
+offset_top = 88.0
+offset_bottom = 102.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.87843138, 0.84705883, 0.7529412, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StaticOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.78, 0.8, 0.86, 0)
+
+[node name="Dialogue" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Speaker" type="Label" parent="Dialogue"]
+anchor_right = 1.0
+offset_top = 126.0
+offset_bottom = 138.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42352942, 0.81568629, 1, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.070588239, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line" type="Label" parent="Dialogue"]
+anchor_right = 1.0
+offset_top = 138.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.87843138, 0.84705883, 0.7529412, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.070588239, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Objective" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 100.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42352942, 0.81568629, 1, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.070588239, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "RESTORE SHIP POWER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkipHint" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -16.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.55)
+theme_override_colors/font_color = Color(0.87843138, 0.84705883, 0.7529412, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.043137256, 0.070588239, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 8
+text = "E  SKIP"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_cine")
+}

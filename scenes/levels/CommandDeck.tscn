@@ -1,0 +1,123 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="wall"]
+[ext_resource type="Script" path="res://scripts/environment/room_bounds.gd" id="bounds_script"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="spawn_script"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Platform.tscn" id="platform"]
+[ext_resource type="Resource" path="res://data/logs/mission_order.tres" id="log_mission_order"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="terminal"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Chaser.tscn" id="chaser"]
+[ext_resource type="Script" path="res://scripts/story/ending_trigger.gd" id="ending_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/FinalCutscene.tscn" id="final_cutscene"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Doorway.tscn" id="doorway"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room"]
+size = Vector2(560.0, 180.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_launchbay"]
+size = Vector2(44.0, 40.0)
+
+[node name="CommandDeck" type="Node2D"]
+
+[node name="Ground" parent="." instance=ExtResource("wall")]
+position = Vector2(280.0, 166.0)
+size_in_tiles = Vector2i(35, 2)
+
+[node name="WallLeft" parent="." instance=ExtResource("wall")]
+position = Vector2(8.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="WallRight" parent="." instance=ExtResource("wall")]
+position = Vector2(552.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 584.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 8
+text = "08 - COMMAND DECK"
+
+[node name="RoomBounds" type="Area2D" parent="."]
+position = Vector2(280.0, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("bounds_script")
+camera_bounds = Rect2(0, 2, 560.0, 180.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+shape = SubResource("RectangleShape2D_room")
+
+[node name="Spawn_from_reactor" type="Marker2D" parent="."]
+position = Vector2(104.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_reactor"
+facing = 1
+
+[node name="Spawn_from_custodian" type="Marker2D" parent="."]
+position = Vector2(452.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_custodian"
+facing = -1
+
+[node name="Console" parent="." instance=ExtResource("platform")]
+position = Vector2(232.0, 118.0)
+size_in_tiles = Vector2i(2, 1)
+
+[node name="OrderTerminal" parent="." instance=ExtResource("terminal")]
+position = Vector2(232.0, 100.0)
+story_log = ExtResource("log_mission_order")
+
+[node name="Crate" parent="." instance=ExtResource("crate")]
+position = Vector2(160.0, 140.0)
+
+[node name="Chaser" parent="." instance=ExtResource("chaser")]
+position = Vector2(420.0, 148.0)
+patrol_range = 52.0
+
+[node name="ChaserB" parent="." instance=ExtResource("chaser")]
+position = Vector2(312.0, 148.0)
+patrol_range = 40.0
+
+[node name="LaunchBay" type="Area2D" parent="."]
+position = Vector2(120.0, 140.0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("ending_script")
+cutscene_scene = ExtResource("final_cutscene")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaunchBay"]
+shape = SubResource("RectangleShape2D_launchbay")
+
+[node name="BayNote" type="Label" parent="."]
+offset_left = 72.0
+offset_top = 96.0
+offset_right = 135.2
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.42, 0.82, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "LAUNCH BAY"
+
+[node name="Note" type="Label" parent="."]
+offset_left = 200.0
+offset_top = 44.0
+offset_right = 460.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.6, 0.62, 0.7, 1)
+theme_override_font_sizes/font_size = 8
+text = "ORDER 7714 - SEALED UNTIL ARRIVAL"
+
+[node name="DoorwayLeft" parent="." instance=ExtResource("doorway")]
+position = Vector2(32.0, 150.0)
+destination_scene = "res://scenes/levels/CoreReactor.tscn"
+destination_spawn_id = &"from_command"
+
+[node name="DoorwayRight" parent="." instance=ExtResource("doorway")]
+position = Vector2(528.0, 150.0)
+destination_scene = "res://scenes/levels/CustodianChamber.tscn"
+destination_spawn_id = &"from_command"

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/temporal_anomalies.gd" id="1_director"]
+[ext_resource type="Script" path="res://scripts/environment/flicker_light.gd" id="2_flicker"]
+
+[node name="TemporalAnomalies" type="Node"]
+script = ExtResource("1_director")
+flicker_path = NodePath("FlickerLight")
+
+[node name="RoomLight" type="CanvasModulate" parent="."]
+
+[node name="FlickerLight" type="Node" parent="."]
+script = ExtResource("2_flicker")
+target_path = NodePath("../RoomLight")

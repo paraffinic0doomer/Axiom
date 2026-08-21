@@ -1,0 +1,54 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/boss/custodian.gd" id="1_custodian"]
+[ext_resource type="Script" path="res://scripts/boss/custodian_body.gd" id="2_body"]
+[ext_resource type="Script" path="res://scripts/combat/damageable.gd" id="3_damageable"]
+[ext_resource type="Script" path="res://scripts/fire/burnable.gd" id="4_burnable"]
+[ext_resource type="Script" path="res://scripts/freeze/freezeable.gd" id="5_freezeable"]
+[ext_resource type="PackedScene" path="res://scenes/fx/Explosion.tscn" id="6_shockwave"]
+[ext_resource type="PackedScene" path="res://scenes/rules/GravityField.tscn" id="7_gravity"]
+[ext_resource type="PackedScene" path="res://scenes/rules/TimeField.tscn" id="8_time"]
+[ext_resource type="PackedScene" path="res://scenes/rules/FireField.tscn" id="9_fire"]
+[ext_resource type="PackedScene" path="res://scenes/rules/FreezeField.tscn" id="10_freeze"]
+[ext_resource type="PackedScene" path="res://scenes/fx/ExplosionBlast.tscn" id="11_break"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostBurst.tscn" id="12_hit"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_custodian"]
+radius = 18.0
+
+[node name="Custodian" type="CharacterBody2D" groups=["boss"]]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_custodian")
+shockwave_scene = ExtResource("6_shockwave")
+gravity_field_scene = ExtResource("7_gravity")
+time_field_scene = ExtResource("8_time")
+fire_field_scene = ExtResource("9_fire")
+freeze_field_scene = ExtResource("10_freeze")
+break_effect = ExtResource("11_break")
+hit_effect = ExtResource("12_hit")
+
+[node name="Body" type="Node2D" parent="."]
+script = ExtResource("2_body")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_custodian")
+
+[node name="Damageable" type="Node" parent="."]
+script = ExtResource("3_damageable")
+max_health = 100.0
+accepts_knockback = false
+
+[node name="Burnable" type="Node" parent="."]
+script = ExtResource("4_burnable")
+ignition_time = 0.35
+burn_duration = 6.0
+fire_spread = false
+destroy_after_burning = false
+can_reburn = true
+
+[node name="Freezeable" type="Node" parent="."]
+script = ExtResource("5_freezeable")
+freeze_duration = 2.4
+preserve_velocity = false

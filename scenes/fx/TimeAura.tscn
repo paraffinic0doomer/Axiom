@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/continuous_effect.gd" id="1_aura"]
+
+[sub_resource type="Gradient" id="Gradient_time"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.88, 0.82, 1, 0.85, 0.66, 0.5, 1, 0.6, 0.42, 0.3, 0.8, 0)
+
+[node name="TimeAura" type="Node2D"]
+script = ExtResource("1_aura")
+
+[node name="Trail" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 5
+lifetime = 1.4
+lifetime_randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(6, 7)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.0
+initial_velocity_max = 3.0
+damping_min = 4.0
+damping_max = 8.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_time")

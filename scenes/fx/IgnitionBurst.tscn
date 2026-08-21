@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/one_shot_effect.gd" id="1_effect"]
+
+[sub_resource type="Gradient" id="Gradient_fire"]
+offsets = PackedFloat32Array(0, 0.35, 0.75, 1)
+colors = PackedColorArray(1, 0.96, 0.72, 1, 1, 0.66, 0.18, 1, 0.86, 0.24, 0.08, 0.85, 0.35, 0.06, 0.04, 0)
+
+[node name="IgnitionBurst" type="Node2D"]
+script = ExtResource("1_effect")
+linger = 0.1
+
+[node name="Sparks" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.85
+lifetime_randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 5.0
+direction = Vector2(0, -1)
+spread = 38.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 26.0
+initial_velocity_max = 62.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_fire")

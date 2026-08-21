@@ -1,0 +1,178 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/LogViewer.gd" id="1_viewer"]
+[ext_resource type="Theme" path="res://ui/AxiomTheme.tres" id="2_theme"]
+
+[node name="LogViewer" type="CanvasLayer"]
+layer = 95
+script = ExtResource("1_viewer")
+
+[node name="Card" type="Control" parent="."]
+theme = ExtResource("2_theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="ColorRect" parent="Card"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -62.0
+offset_right = -8.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.027451, 0.035294, 0.058824, 1)
+
+[node name="Rule" type="ColorRect" parent="Card/Panel"]
+anchor_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.42352942, 0.81568629, 1, 0.65)
+
+[node name="Title" type="Label" parent="Card/Panel"]
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = -8.0
+offset_bottom = 13.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42352942, 0.81568629, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "LOG"
+
+[node name="Counter" type="Label" parent="Card/Panel"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 3.0
+offset_right = -8.0
+offset_bottom = 15.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42, 0.45, 0.52, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 2
+
+[node name="Hint" type="Label" parent="Card/Panel"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -12.0
+offset_right = -8.0
+offset_bottom = -2.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42352942, 0.81568629, 1, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 2
+
+[node name="Body" type="Label" parent="Card/Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 15.0
+offset_right = -8.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.87843138, 0.84705883, 0.7529412, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 2
+
+[node name="Archive" type="Control" parent="."]
+theme = ExtResource("2_theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="ColorRect" parent="Archive"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.024, 0.04, 1)
+
+[node name="Panel" type="Control" parent="Archive"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Archive/Panel"]
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = -10.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42352942, 0.81568629, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "RECOVERED LOGS"
+
+[node name="Counter" type="Label" parent="Archive/Panel"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 6.0
+offset_right = -10.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 2
+
+[node name="List" type="GridContainer" parent="Archive/Panel"]
+offset_left = 10.0
+offset_top = 24.0
+offset_right = 110.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+columns = 4
+
+[node name="Title" type="Label" parent="Archive/Panel"]
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 70.0
+offset_right = -10.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42352942, 0.81568629, 1, 1)
+theme_override_font_sizes/font_size = 8
+
+[node name="Body" type="Label" parent="Archive/Panel"]
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 83.0
+offset_right = -10.0
+offset_bottom = -16.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.87843138, 0.84705883, 0.7529412, 1)
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Archive/Panel"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -12.0
+offset_right = -10.0
+offset_bottom = -2.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42, 0.45, 0.52, 1)
+theme_override_font_sizes/font_size = 8
+text = "A / D  BROWSE      TAB  CLOSE"

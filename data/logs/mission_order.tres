@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryLog" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_log.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mission_order"
+title = "ORDER 7714"
+has_author = false
+author = 0
+chapter = 2
+body = "ECLIPSE-09 is not a survey. The vessel is a container and the crew was chosen to be unremarkable. If the cargo becomes active in transit, the vessel is not expected to be recoverable."

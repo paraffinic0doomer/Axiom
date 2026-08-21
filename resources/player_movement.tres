@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PlayerMovement" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_movement.gd" id="1_movement"]
+
+[resource]
+script = ExtResource("1_movement")
+max_speed = 110.0
+ground_acceleration = 1100.0
+ground_deceleration = 1500.0
+air_acceleration = 800.0
+air_deceleration = 550.0
+turn_multiplier = 2.0
+jump_height = 52.0
+jump_rise_time = 0.34
+jump_fall_time = 0.26
+jump_release_damping = 0.45
+max_fall_speed = 400.0
+coyote_time = 0.1
+jump_buffer_time = 0.12
+walk_animation_threshold = 5.0

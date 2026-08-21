@@ -1,0 +1,20 @@
+# Godot 4 generated files
+.godot/
+/android/
+
+# Exported builds
+/build/
+/export/
+*.pck
+*.zip
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+
+# Aseprite backups
+*.aseprite-*
+
+# Vercel project link (project and org ids).
+.vercel/

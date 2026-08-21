@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/rules/freeze_rule.gd" id="1_rule"]
+[ext_resource type="Resource" path="res://resources/rules/freeze_rule.tres" id="2_data"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_field"]
+resource_local_to_scene = true
+radius = 48.0
+
+[node name="FreezeField" type="Area2D"]
+collision_layer = 32
+collision_mask = 22
+monitoring = false
+monitorable = false
+script = ExtResource("1_rule")
+data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_field")

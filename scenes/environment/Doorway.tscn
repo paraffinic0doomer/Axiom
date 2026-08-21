@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/doorway.gd" id="1_doorway"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="2_wall"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Door.tscn" id="3_door"]
+
+[node name="Doorway" type="Node2D"]
+script = ExtResource("1_doorway")
+
+[node name="Recess" parent="." instance=ExtResource("2_wall")]
+modulate = Color(0.29, 0.29, 0.36, 1)
+position = Vector2(0, -32)
+size_in_tiles = Vector2i(2, 4)
+solid = false
+
+[node name="Lintel" parent="." instance=ExtResource("2_wall")]
+position = Vector2(0, -72)
+size_in_tiles = Vector2i(3, 1)
+solid = false
+
+[node name="JambLeft" parent="." instance=ExtResource("2_wall")]
+position = Vector2(-24, -32)
+size_in_tiles = Vector2i(1, 4)
+solid = false
+
+[node name="JambRight" parent="." instance=ExtResource("2_wall")]
+position = Vector2(24, -32)
+size_in_tiles = Vector2i(1, 4)
+solid = false
+
+[node name="Door" parent="." instance=ExtResource("3_door")]

@@ -1,0 +1,83 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="1_wall"]
+[ext_resource type="Script" path="res://scripts/environment/room_bounds.gd" id="2_bounds"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="3_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="4_terminal"]
+[ext_resource type="Resource" path="res://data/logs/reactor_status.tres" id="5_log"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Platform.tscn" id="6_platform"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Crate.tscn" id="7_crate"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ExplosiveCanister.tscn" id="8_canister"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Chaser.tscn" id="9_chaser"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Doorway.tscn" id="10_door"]
+
+[sub_resource type="RectangleShape2D" id="1_room"]
+size = Vector2(608, 180)
+
+[node name="Slice03_ExperimentArena" type="Node2D"]
+[node name="Ground" parent="." instance=ExtResource("1_wall")]
+position = Vector2(304, 166)
+size_in_tiles = Vector2i(38, 2)
+[node name="WallLeft" parent="." instance=ExtResource("1_wall")]
+position = Vector2(8, 90)
+size_in_tiles = Vector2i(1, 8)
+[node name="WallRight" parent="." instance=ExtResource("1_wall")]
+position = Vector2(600, 90)
+size_in_tiles = Vector2i(1, 8)
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 632.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 10
+text = "03 - EXPERIMENT ARENA"
+[node name="RoomBounds" type="Area2D" parent="."]
+position = Vector2(304, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("2_bounds")
+camera_bounds = Rect2(0, 2, 608, 180)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+shape = SubResource("1_room")
+[node name="Spawn_from_laboratory" type="Marker2D" parent="."]
+position = Vector2(104, 150)
+script = ExtResource("3_spawn")
+spawn_id = &"from_laboratory"
+facing = 1
+[node name="Spawn_from_boss" type="Marker2D" parent="."]
+position = Vector2(504, 150)
+script = ExtResource("3_spawn")
+spawn_id = &"from_boss"
+facing = -1
+
+[node name="ArenaLog" parent="." instance=ExtResource("4_terminal")]
+position = Vector2(56, 134)
+story_log = ExtResource("5_log")
+[node name="UpperPlatform" parent="." instance=ExtResource("6_platform")]
+position = Vector2(240, 104)
+size_in_tiles = Vector2i(3, 1)
+[node name="HighPlatform" parent="." instance=ExtResource("6_platform")]
+position = Vector2(416, 72)
+size_in_tiles = Vector2i(2, 1)
+[node name="CrateA" parent="." instance=ExtResource("7_crate")]
+position = Vector2(184, 140)
+[node name="CrateB" parent="." instance=ExtResource("7_crate")]
+position = Vector2(352, 140)
+[node name="CanisterA" parent="." instance=ExtResource("8_canister")]
+position = Vector2(272, 140)
+[node name="CanisterB" parent="." instance=ExtResource("8_canister")]
+position = Vector2(448, 140)
+[node name="Chaser" parent="." instance=ExtResource("9_chaser")]
+position = Vector2(520, 148)
+patrol_range = 72.0
+
+[node name="DoorwayLeft" parent="." instance=ExtResource("10_door")]
+position = Vector2(32, 150)
+destination_scene = "res://scenes/levels/Slice02_RuleLaboratory.tscn"
+destination_spawn_id = &"from_arena"
+[node name="DoorwayRight" parent="." instance=ExtResource("10_door")]
+position = Vector2(576, 150)
+destination_scene = "res://scenes/levels/Slice04_RuleKeeper.tscn"
+destination_spawn_id = &"from_arena"

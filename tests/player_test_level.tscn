@@ -1,0 +1,107 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/wall.png" id="2_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/platform.png" id="3_platform"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/crate.png" id="4_crate"]
+[ext_resource type="Script" path="res://tests/test_interactable.gd" id="5_interactable"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(640, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(16, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(16, 16)
+
+[node name="PlayerTestLevel" type="Node2D"]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(160, 166)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Ground"]
+texture_repeat = 2
+texture = ExtResource("2_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="LedgeLow" type="StaticBody2D" parent="."]
+position = Vector2(80, 110)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="LedgeLow"]
+texture_repeat = 2
+texture = ExtResource("3_platform")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LedgeLow"]
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="LedgeHigh" type="StaticBody2D" parent="."]
+position = Vector2(210, 84)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="LedgeHigh"]
+texture_repeat = 2
+texture = ExtResource("3_platform")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LedgeHigh"]
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-8, 60)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="WallLeft"]
+texture_repeat = 2
+texture = ExtResource("2_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(328, 60)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="WallRight"]
+texture_repeat = 2
+texture = ExtResource("2_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Crate" type="Area2D" parent="." groups=["interactable"]]
+position = Vector2(150, 142)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("5_interactable")
+label = "Crate"
+
+[node name="Sprite" type="Sprite2D" parent="Crate"]
+texture = ExtResource("4_crate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crate"]
+shape = SubResource("RectangleShape2D_crate")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(48, 150)

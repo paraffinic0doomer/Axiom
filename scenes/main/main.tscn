@@ -1,0 +1,44 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/levels/CrewQuarters.tscn" id="2_boot"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://ui/FadeTransition.tscn" id="4_fade"]
+[ext_resource type="PackedScene" path="res://ui/InteractionPrompt.tscn" id="5_prompt"]
+[ext_resource type="PackedScene" path="res://ui/OpeningCinematic.tscn" id="6_opening"]
+[ext_resource type="PackedScene" path="res://ui/DiscoveryBanner.tscn" id="9_discovery"]
+[ext_resource type="PackedScene" path="res://ui/LogViewer.tscn" id="10_logs"]
+[ext_resource type="PackedScene" path="res://ui/RuleHUD.tscn" id="11_rulehud"]
+[ext_resource type="PackedScene" path="res://ui/RuleLoadoutHUD.tscn" id="11_loadout"]
+[ext_resource type="Theme" path="res://ui/AxiomTheme.tres" id="12_theme"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+boot_scene = ExtResource("2_boot")
+boot_spawn_id = &"start"
+player_scene = ExtResource("3_player")
+opening_cinematic = ExtResource("6_opening")
+discovery_banner = ExtResource("9_discovery")
+log_viewer = ExtResource("10_logs")
+rule_hud = ExtResource("11_rulehud")
+rule_loadout_hud = ExtResource("11_loadout")
+
+[node name="WorldRoot" type="Node2D" parent="."]
+
+[node name="ActorRoot" type="Node2D" parent="."]
+
+[node name="InteractionPrompt" parent="ActorRoot" instance=ExtResource("5_prompt")]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="UIRoot" type="Control" parent="UILayer"]
+theme = ExtResource("12_theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FadeTransition" parent="." instance=ExtResource("4_fade")]

@@ -1,0 +1,127 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="wall"]
+[ext_resource type="Script" path="res://scripts/environment/room_bounds.gd" id="bounds_script"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="spawn_script"]
+[ext_resource type="Resource" path="res://data/logs/cryo_terminal.tres" id="log_cryo_terminal"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="terminal"]
+[ext_resource type="Resource" path="res://resources/rules/freeze_rule.tres" id="freeze_data"]
+[ext_resource type="PackedScene" path="res://scenes/fx/FrostBurst.tscn" id="frostburst"]
+[ext_resource type="PackedScene" path="res://scenes/rules/RuleCore.tscn" id="core"]
+[ext_resource type="PackedScene" path="res://scenes/environment/MovingPlatform.tscn" id="mover"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Chaser.tscn" id="chaser"]
+[ext_resource type="Resource" path="res://data/logs/security_fault.tres" id="log_security_fault"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Platform.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Doorway.tscn" id="doorway"]
+[ext_resource type="Script" path="res://scripts/environment/rule_lock.gd" id="lock_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room"]
+size = Vector2(560.0, 180.0)
+
+[node name="CryogenicChamber" type="Node2D"]
+
+[node name="Ground" parent="." instance=ExtResource("wall")]
+position = Vector2(280.0, 166.0)
+size_in_tiles = Vector2i(35, 2)
+
+[node name="WallLeft" parent="." instance=ExtResource("wall")]
+position = Vector2(8.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="WallRight" parent="." instance=ExtResource("wall")]
+position = Vector2(552.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 584.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 8
+text = "05 - CRYOGENIC CHAMBER"
+
+[node name="RoomBounds" type="Area2D" parent="."]
+position = Vector2(280.0, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("bounds_script")
+camera_bounds = Rect2(0, 2, 560.0, 180.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+shape = SubResource("RectangleShape2D_room")
+
+[node name="Spawn_from_thermal" type="Marker2D" parent="."]
+position = Vector2(104.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_thermal"
+facing = 1
+
+[node name="Spawn_from_containment" type="Marker2D" parent="."]
+position = Vector2(452.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_containment"
+facing = -1
+
+[node name="CryoTerminal" parent="." instance=ExtResource("terminal")]
+position = Vector2(280.0, 132.0)
+story_log = ExtResource("log_cryo_terminal")
+
+[node name="FreezeCore" parent="." instance=ExtResource("core")]
+position = Vector2(168.0, 118.0)
+data = ExtResource("freeze_data")
+absorb_effect = ExtResource("frostburst")
+
+[node name="Lift" parent="." instance=ExtResource("mover")]
+position = Vector2(300.0, 128.0)
+travel = Vector2(0, -56)
+speed = 38.0
+wait_time = 0.4
+size_in_tiles = Vector2i(1, 1)
+
+[node name="Chaser" parent="." instance=ExtResource("chaser")]
+position = Vector2(400.0, 148.0)
+patrol_range = 56.0
+
+[node name="ChaserB" parent="." instance=ExtResource("chaser")]
+position = Vector2(300.0, 148.0)
+patrol_range = 40.0
+
+[node name="MaintenanceTerminal" parent="." instance=ExtResource("terminal")]
+position = Vector2(152.0, 132.0)
+story_log = ExtResource("log_security_fault")
+
+[node name="LedgeStep" parent="." instance=ExtResource("platform")]
+position = Vector2(400.0, 78.0)
+size_in_tiles = Vector2i(1, 1)
+
+[node name="UpperWalk" parent="." instance=ExtResource("platform")]
+position = Vector2(464.0, 78.0)
+size_in_tiles = Vector2i(2, 1)
+
+[node name="Note" type="Label" parent="."]
+offset_left = 200.0
+offset_top = 44.0
+offset_right = 450.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.42, 0.66, 0.86, 1)
+theme_override_font_sizes/font_size = 8
+text = "CRYOGENIC HOLD - SAMPLE INTEGRITY"
+
+[node name="DoorwayLeft" parent="." instance=ExtResource("doorway")]
+position = Vector2(32.0, 150.0)
+destination_scene = "res://scenes/levels/ThermalLaboratory.tscn"
+destination_spawn_id = &"from_cryo"
+
+[node name="DoorwayRight" parent="." instance=ExtResource("doorway")]
+position = Vector2(528.0, 150.0)
+destination_scene = "res://scenes/levels/AxiomContainment.tscn"
+destination_spawn_id = &"from_cryo"
+locked = true
+
+[node name="RuleLock" type="Node" parent="DoorwayRight"]
+script = ExtResource("lock_script")
+rule = 3
+requires_rule = true
+locked_prompt = "SEALED - NO AXIOM SIGNATURE"

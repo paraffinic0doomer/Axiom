@@ -1,0 +1,88 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/Wall.tscn" id="wall"]
+[ext_resource type="Script" path="res://scripts/environment/room_bounds.gd" id="bounds_script"]
+[ext_resource type="Script" path="res://scripts/environment/SpawnPoint.gd" id="spawn_script"]
+[ext_resource type="Resource" path="res://data/logs/crew_quarters.tres" id="log_crew_quarters"]
+[ext_resource type="PackedScene" path="res://scenes/story/LogTerminal.tscn" id="terminal"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Platform.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://scenes/environment/Doorway.tscn" id="doorway"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room"]
+size = Vector2(480.0, 180.0)
+
+[node name="CrewQuarters" type="Node2D"]
+
+[node name="Ground" parent="." instance=ExtResource("wall")]
+position = Vector2(240.0, 166.0)
+size_in_tiles = Vector2i(30, 2)
+
+[node name="WallLeft" parent="." instance=ExtResource("wall")]
+position = Vector2(8.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="WallRight" parent="." instance=ExtResource("wall")]
+position = Vector2(472.0, 90.0)
+size_in_tiles = Vector2i(1, 8)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 504.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+theme_override_font_sizes/font_size = 8
+text = "01 - CREW QUARTERS"
+
+[node name="RoomBounds" type="Area2D" parent="."]
+position = Vector2(240.0, 92)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("bounds_script")
+camera_bounds = Rect2(0, 2, 480.0, 180.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBounds"]
+shape = SubResource("RectangleShape2D_room")
+
+[node name="Spawn_start" type="Marker2D" parent="."]
+position = Vector2(72.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"start"
+facing = 1
+
+[node name="Spawn_from_engineering" type="Marker2D" parent="."]
+position = Vector2(372.0, 150.0)
+script = ExtResource("spawn_script")
+spawn_id = &"from_engineering"
+facing = -1
+
+[node name="RosterTerminal" parent="." instance=ExtResource("terminal")]
+position = Vector2(240.0, 132.0)
+story_log = ExtResource("log_crew_quarters")
+
+[node name="StepLow" parent="." instance=ExtResource("platform")]
+position = Vector2(184.0, 118.0)
+size_in_tiles = Vector2i(2, 1)
+
+[node name="StepHigh" parent="." instance=ExtResource("platform")]
+position = Vector2(264.0, 86.0)
+size_in_tiles = Vector2i(1, 1)
+
+[node name="Crate" parent="." instance=ExtResource("crate")]
+position = Vector2(120.0, 140.0)
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 40.0
+offset_top = 44.0
+offset_right = 300.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.4, 0.42, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "A / D TO MOVE   SPACE TO JUMP   E TO USE"
+
+[node name="DoorwayRight" parent="." instance=ExtResource("doorway")]
+position = Vector2(448.0, 150.0)
+destination_scene = "res://scenes/levels/Engineering.tscn"
+destination_spawn_id = &"from_quarters"
